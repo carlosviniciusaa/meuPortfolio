@@ -6,16 +6,17 @@ Portfólio pessoal criado para apresentar meus projetos, certificados, formaçã
 
 - HTML semântico
 - CSS responsivo
-- JavaScript
+- JavaScript Vanilla
 
 ## Estrutura
 
 - `index.html`: conteúdo e estrutura da página.
 - `style.css`: tema, componentes e responsividade.
-- `script.js`: menu mobile, envio do formulário para o WhatsApp e visualização ampliada dos certificados.
+- `script.js`: menu mobile, abertura do WhatsApp, visualização ampliada dos certificados e entradas dos textos e painéis.
 - `img/`: imagens utilizadas no portfólio.
 - `img/certificados/`: imagens originais dos certificados exibidos na seção Certificados.
 - `img/certificados/previews/`: versões otimizadas usadas nos cards para reduzir o carregamento da página.
+- `docs/`: currículo em PDF.
 
 ## Manutenção do CSS
 
@@ -27,6 +28,7 @@ Para alterar o tema global, prefira editar variáveis como:
 - `--color-primary` e `--color-secondary`: cores de destaque.
 - `--color-background` e `--color-text`: cores gerais.
 - `--space-section`: espaçamento vertical das seções.
+- `--space-heading` e `--space-grid`: espaçamento entre títulos e conteúdo e entre cards.
 - `--content-width`: largura máxima do conteúdo.
 - `--radius-lg`: arredondamento de cards e caixas.
 
@@ -47,13 +49,36 @@ Classes reutilizáveis:
 
 Os componentes seguem uma nomenclatura previsível, como `.project-card`, `.project-card__image` e
 `.project-card__title`. Ao criar um novo projeto, copie apenas um elemento `<article class="project-card">`
-existente no HTML.
+existente no HTML, com os dados e a imagem do projeto.
+
+## Movimento e acessibilidade
+
+O Hero apresenta a foto, a saudação, o nome, o cargo, a descrição, os botões e os links profissionais em
+uma sequência curta. O nome recebe uma máscara por palavra e um escalonamento por grafema. O cargo e os
+títulos de seção entram por palavras. A descrição entra como um bloco. O efeito tipográfico mantém o
+texto original acessível e restaura seus nós após a animação.
+
+Use `data-reveal` para uma entrada curta na primeira interseção com a viewport e `data-reveal="panel"`
+para um painel com entrada um pouco mais longa. Em títulos de texto simples, combine com
+`data-split-text="words"`. O conteúdo de rolagem começa visível e só recebe a animação quando o
+`IntersectionObserver` a aciona. A foto faz uma oscilação única em telas largas com ponteiro preciso.
+
+Os tokens `--duration-*`, `--distance-*`, `--scale-*` e `--ease-*` concentram os ajustes de movimento
+no início de `style.css`. O menu móvel abre a partir do canto do botão e usa `inert` para retirar os
+links da ordem de Tab assim que fecha. Sem JavaScript, os links aparecem diretamente na barra móvel.
+Com movimento reduzido, as entradas e transições ficam desativadas. O foco por teclado aparece imediatamente.
+
+O portfólio usa a adaptação Vanilla do efeito tipográfico, sem dependências.
+
+[Taste Skill](https://github.com/Leonxlnx/taste-skill) · [Transitions.dev](https://transitions.dev/skill.html)
+· [React Bits Split Text](https://reactbits.dev/text-animations/split-text)
 
 ## Certificados
 
 A seção Certificados apresenta as imagens disponíveis em `img/certificados`. Ao selecionar a prévia de um
-certificado, um modal permite visualizar a imagem ampliada e pode ser fechado pelo botão, pela tecla `Esc` ou
-por um clique fora do conteúdo.
+certificado, o diálogo nativo permite visualizar a imagem ampliada e pode ser fechado pelo botão, pela tecla
+`Esc` ou por um clique fora do conteúdo. O foco retorna à prévia. A saída animada usa transições da camada
+superior do navegador quando disponíveis. Nos demais navegadores, o diálogo fecha imediatamente.
 
 ## Contato
 

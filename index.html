@@ -12,7 +12,8 @@
 </head>
 
 <body>
-    <img src="img/background.jpg" alt="" class="background">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <img src="img/background.jpg" alt="" class="background" decoding="async" fetchpriority="low">
 
     <nav class="navigation" aria-label="Navegação principal">
         <div class="navigation__inner">
@@ -36,17 +37,18 @@
         </div>
     </nav>
 
-    <main>
-        <header id="inicio" class="hero">
+    <main id="conteudo" tabindex="-1">
+        <header id="inicio" class="hero" tabindex="-1" data-enter>
             <div class="hero__content">
                 <div class="hero__visual">
-                    <img src="img/carlosvinicius.jpg" alt="Foto de Carlos Vinícius" class="hero__photo">
+                    <img src="img/carlosvinicius.jpg" alt="Foto de Carlos Vinícius" class="hero__photo"
+                        width="1084" height="1084" fetchpriority="high">
                 </div>
 
                 <div class="hero__body">
                     <p class="hero__eyebrow">Olá, eu sou</p>
-                    <h1 class="hero__title">Carlos Vinícius</h1>
-                    <p class="hero__subtitle">Desenvolvedor de Software | C# e .NET</p>
+                    <h1 class="hero__title" data-split-text="chars">Carlos Vinícius</h1>
+                    <p class="hero__subtitle" data-split-text="words">Desenvolvedor de Software | C# e .NET</p>
                     <p class="hero__description">
                         Desenvolvo soluções em software e aplicações web, combinando lógica de programação, resolução
                         de problemas e experiência com design.
@@ -88,9 +90,9 @@
             </div>
         </header>
 
-        <section id="sobre" class="section about__layout">
-            <h2 class="section__title">Sobre mim</h2>
-            <div class="about__content glass-surface">
+        <section id="sobre" class="section about__layout" tabindex="-1">
+            <h2 class="section__title" data-reveal data-split-text="words">Sobre mim</h2>
+            <div class="about__content glass-surface" data-reveal="panel">
                 <p>
                     Sou formado em Tecnologia em Jogos Digitais pela UNOESTE, com uma trajetória acadêmica marcada por
                     dedicação e excelência. Durante a graduação, fui reconhecido como <strong>Melhor Aluno</strong> e
@@ -273,12 +275,12 @@
             </div>
         </section>
 
-        <section id="projetos" class="section">
-            <h2 class="section__title">Meus Projetos</h2>
+        <section id="projetos" class="section" tabindex="-1">
+            <h2 class="section__title" data-reveal data-split-text="words">Meus Projetos</h2>
             <div class="projects__grid">
-                <article class="project-card glass-surface">
+                <article class="project-card glass-surface" data-reveal>
                     <img src="img/projetosThumb/sistemadecadastro.png" alt="Tela do Sistema de Cadastro de Clientes"
-                        class="project-card__image">
+                        class="project-card__image" width="1920" height="1080" loading="lazy" decoding="async">
                     <div class="project-card__content">
                         <h3 class="project-card__title">Sistema de Cadastro de Clientes</h3>
                         <p class="project-card__description">
@@ -289,9 +291,10 @@
                     <p class="project-card__tags">Desenvolvimento · Console C#</p>
                 </article>
 
-                <article class="project-card glass-surface">
+                <article class="project-card glass-surface" data-reveal>
                     <img src="img/projetosThumb/CamisetaRetiroMaranatá2025 - GOJMRDJ2K25.png"
-                        alt="Camiseta do Retiro Maranatá 2025" class="project-card__image">
+                        alt="Camiseta do Retiro Maranatá 2025" class="project-card__image"
+                        width="3840" height="2160" loading="lazy" decoding="async">
                     <div class="project-card__content">
                         <h3 class="project-card__title">Camiseta de Retiro de Igreja</h3>
                         <p class="project-card__description">
@@ -304,10 +307,10 @@
             </div>
         </section>
 
-        <section id="certificados" class="section" aria-labelledby="certificados-title">
-            <h2 id="certificados-title" class="section__title">Certificados</h2>
+        <section id="certificados" class="section" aria-labelledby="certificados-title" tabindex="-1">
+            <h2 id="certificados-title" class="section__title" data-reveal data-split-text="words">Certificados</h2>
             <div class="certificates__grid">
-                <article class="certificate-card glass-surface">
+                <article class="certificate-card glass-surface" data-reveal>
                     <a class="certificate-card__preview"
                         href="img/certificados/certificadoAlunoDestaqueSBC.png"
                         data-certificate-src="img/certificados/certificadoAlunoDestaqueSBC.png"
@@ -324,7 +327,7 @@
                     </div>
                 </article>
 
-                <article class="certificate-card glass-surface">
+                <article class="certificate-card glass-surface" data-reveal>
                     <a class="certificate-card__preview"
                         href="img/certificados/certificadoCenaic.png"
                         data-certificate-src="img/certificados/certificadoCenaic.png"
@@ -341,7 +344,7 @@
                     </div>
                 </article>
 
-                <article class="certificate-card glass-surface">
+                <article class="certificate-card glass-surface" data-reveal>
                     <a class="certificate-card__preview"
                         href="img/certificados/certificadoMelhorAluno.png"
                         data-certificate-src="img/certificados/certificadoMelhorAluno.png"
@@ -358,7 +361,7 @@
                     </div>
                 </article>
 
-                <article class="certificate-card glass-surface">
+                <article class="certificate-card glass-surface" data-reveal>
                     <a class="certificate-card__preview"
                         href="img/certificados/diplomaUnoeste.png"
                         data-certificate-src="img/certificados/diplomaUnoeste.png"
@@ -377,9 +380,9 @@
             </div>
         </section>
 
-        <section id="contato" class="section">
-            <h2 class="section__title">Entre em Contato</h2>
-            <form class="contact-form glass-surface" id="formulario">
+        <section id="contato" class="section" tabindex="-1">
+            <h2 class="section__title" data-reveal data-split-text="words">Entre em Contato</h2>
+            <form class="contact-form glass-surface" id="formulario" data-reveal="panel">
                 <div class="contact-form__group">
                     <label for="nome">Nome</label>
                     <input type="text" id="nome" class="contact-form__field" placeholder="Digite seu nome"
@@ -397,7 +400,8 @@
 
     <dialog class="certificate-dialog" id="certificate-dialog" aria-labelledby="certificate-dialog-title">
         <div class="certificate-dialog__content">
-            <button type="button" class="certificate-dialog__close" aria-label="Fechar visualização do certificado">
+            <button type="button" class="certificate-dialog__close" aria-label="Fechar visualização do certificado"
+                autofocus>
                 &times;
             </button>
             <img src="img/certificados/previews/certificadoAlunoDestaqueSBC.jpg" alt=""
